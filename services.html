@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | GB Health - Healthcare Coordination for South Sudan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables & Base Styles */
+        :root {
+            --primary: #1a5fb4;
+            --primary-dark: #0d4a8f;
+            --secondary: #26a269;
+            --accent: #e67e22;
+            --light: #f7f9fc;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            padding-top: 80px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .alt-bg {
+            background-color: var(--light);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #1e8a56;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(38, 162, 105, 0.3);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(26, 95, 180, 0.9), rgba(26, 95, 180, 0.9));
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #bbb;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Service Details */
+        .service-detail {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .service-detail h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-detail h3 i {
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .page-header {
+                padding: 100px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .service-detail {
+                padding: 25px;
+            }
+
+            .process-steps {
+                flex-direction: column;
+            }
+
+            .process-step {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .feature-card,
+            .service-detail {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="GBheathlogo.png" alt="GB Health Logo">
+                <!-- <i class="fas fa-heartbeat"></i> GB Health -->
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="services.html" class="active">Our Services</a>
+                <a href="hospitals.html">Partner Hospitals</a>
+                <a href="doctors.html">Top Doctors</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Comprehensive Services</h1>
+            <p>End-to-end healthcare coordination for South Sudanese patients</p>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">How We Support Your Healthcare Journey</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto 60px;">From initial consultation to
+                post-treatment follow-up, GB Health provides complete coordination for all your medical needs, whether
+                locally in South Sudan or through international referrals.</p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Medical Consultation & Assessment</h3>
+                    <p>Initial evaluation of medical condition, review of history, and determination of the most
+                        appropriate care pathway.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Treatment Planning & Hospital Selection</h3>
+                    <p>Identifying the best hospital and specialist for your condition, considering expertise, costs,
+                        and location.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Travel & Logistics Coordination</h3>
+                    <p>Arranging medical visas, flights, airport transfers, and accommodation for patient and
+                        companions.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Post-Treatment Follow-up</h3>
+                    <p>Coordinating with local doctors for continuity of care and monitoring recovery after treatment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Portfolio -->
+    <section class="section alt-bg">
+        <div class="container">
+            <h2 class="text-center">Our Service Portfolio</h2>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Medical Case Review</h3>
+                    <p>Comprehensive analysis of medical records by experienced professionals to determine the best
+                        treatment approach.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Hospital Referrals</h3>
+                    <p>Direct connections to our network of vetted partner hospitals in Kenya, Uganda, India, UAE, and
+                        beyond.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Cost Estimation & Negotiation</h3>
+                    <p>Transparent pricing with no hidden fees, and negotiated package rates at partner hospitals.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Medical Travel Coordination</h3>
+                    <p>End-to-end travel arrangements including flights, visas, airport pickup, and local accommodation.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Translation & Cultural Support</h3>
+                    <p>Language interpretation services and cultural guidance for patients traveling to foreign
+                        countries.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Local Follow-up Care</h3>
+                    <p>Coordination with healthcare providers in South Sudan to ensure continuity of care after
+                        treatment abroad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">Detailed Service Breakdown</h2>
+
+            <div class="service-detail">
+                <h3><i class="fas fa-stethoscope"></i> Medical Consultation & Triage</h3>
+                <p>Our medical team conducts thorough assessments of patient conditions through:</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;">Initial medical history review and evaluation</li>
+                    <li style="margin-bottom: 10px;">Remote consultation with our in-house medical professionals</li>
+                    <li style="margin-bottom: 10px;">Recommendation for appropriate diagnostic tests within South Sudan
+                        when available</li>
+                    <li style="margin-bottom: 10px;">Determination of whether local treatment or international referral
+                        is most appropriate</li>
+                    <li>Preparation of comprehensive medical case summaries for specialist review</li>
+                </ul>
+            </div>
+
+            <div class="service-detail">
+                <h3><i class="fas fa-passport"></i> Visa & Travel Logistics</h3>
+                <p>We handle all travel-related arrangements to ensure a smooth journey:</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;">Medical visa application assistance for treatment destinations</li>
+                    <li style="margin-bottom: 10px;">Flight bookings for patient and accompanying family members</li>
+                    <li style="margin-bottom: 10px;">Airport pickup and transfers to hospital/accommodation</li>
+                    <li style="margin-bottom: 10px;">Arrangement of suitable accommodation near treatment facilities
+                    </li>
+                    <li>Coordination of ground transportation during the treatment period</li>
+                </ul>
+            </div>
+
+            <div class="service-detail">
+                <h3><i class="fas fa-comments"></i> Language & Cultural Support</h3>
+                <p>We bridge cultural and language gaps for South Sudanese patients:</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;">Professional translation of medical documents and reports</li>
+                    <li style="margin-bottom: 10px;">In-person or telephonic interpreters during hospital consultations
+                    </li>
+                    <li style="margin-bottom: 10px;">Cultural orientation for patients traveling to different countries
+                    </li>
+                    <li style="margin-bottom: 10px;">Assistance with dietary requirements and preferences</li>
+                    <li>Guidance on local customs and practices in treatment destinations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section alt-bg">
+        <div class="container">
+            <div
+                style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 50px; border-radius: var(--border-radius); text-align: center;">
+                <h2 style="color: white;">Ready to Start Your Healthcare Journey?</h2>
+                <p style="max-width: 700px; margin: 20px auto 30px; opacity: 0.9;">Contact us today for a free initial
+                    consultation. Our team will assess your medical needs and guide you through the process.</p>
+                <a href="contact.html" class="btn" style="background-color: white; color: var(--primary);">Request
+                    Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">GB Health</a>
+                    <p>South Sudan's trusted healthcare coordination service, connecting patients with quality medical
+                        care locally and internationally.</p>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="hospitals.html">Partner Hospitals</a></li>
+                        <li><a href="doctors.html">Top Doctors</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact Info</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Juba, South Sudan</p>
+                        <p><i class="fas fa-phone"></i> +211 123 456 789</p>
+                        <p><i class="fas fa-envelope"></i> info@gbhealth-ssd.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Sun: 24/7 Emergency Support</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Follow Us</h3>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 GB Health. All rights reserved. | Serving Communities Across South Sudan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Set active navigation link
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
